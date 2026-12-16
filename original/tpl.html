@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="da"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Hygge Hattrick</title>
+<style>
+html,body{margin:0;height:100%;background:#0b1030;color:#c8d4ff;font-family:monospace;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#wrap{display:flex;flex-direction:column;align-items:center;height:100%;justify-content:center;gap:8px}
+#c{image-rendering:pixelated;image-rendering:crisp-edges;background:#000;border:3px solid #2b4fb8;border-radius:4px;box-shadow:0 0 0 3px #0b1030,0 8px 30px #000}
+#bar{display:flex;gap:6px}
+#bar button{background:#13226a;color:#e8ecff;border:2px solid #8fa4e8;border-radius:4px;font:bold 12px monospace;padding:4px 8px}
+#pad{display:none;position:relative;width:560px;height:220px;margin-top:4px;transform-origin:top center;flex:none}
+#pad .body{position:absolute;inset:26px 0 0 0;background:linear-gradient(#d6d4df,#b9b6c6);border-radius:110px;box-shadow:inset 0 -6px 0 #9d9aad,0 6px 18px #000a}
+#pad .sh{position:absolute;top:8px;width:120px;height:40px;background:linear-gradient(#cfcdd9,#a8a5b6);border-radius:30px 30px 8px 8px;font:bold 12px monospace;color:#5d5a6e;display:flex;align-items:flex-start;justify-content:center;padding-top:5px;box-sizing:border-box}
+#pad .shl{left:22px}#pad .shr{right:22px}
+#pad .dpz{position:absolute;left:28px;top:56px;width:150px;height:150px;border-radius:50%;background:#c4c1cf;box-shadow:inset 0 3px 8px #8884}
+#pad .cross{position:absolute;left:25px;top:25px;width:100px;height:100px}
+#pad .cross i{position:absolute;background:#2b2a33;border-radius:5px;box-shadow:0 3px 0 #111}
+#pad .cross .h{left:0;top:34px;width:100px;height:32px}#pad .cross .v{left:34px;top:0;width:32px;height:100px}
+#pad .cross b{position:absolute;left:43px;top:43px;width:14px;height:14px;border-radius:50%;background:#3a3944}
+#pad .mid{position:absolute;left:50%;top:118px;transform:translateX(-50%);display:flex;gap:16px}
+#pad .mid div{width:46px;height:14px;border-radius:8px;background:#55536a;transform:rotate(-25deg);box-shadow:0 2px 0 #333}
+#pad .mid span{position:absolute;top:22px;font:bold 9px monospace;color:#6e6b80;width:46px;text-align:center}
+#pad .brand{position:absolute;left:50%;top:70px;transform:translateX(-50%);font:bold 13px monospace;color:#7d7a90;letter-spacing:2px;white-space:nowrap}
+#pad .abz{position:absolute;right:22px;top:46px;width:170px;height:170px;border-radius:50%;background:#a9a5ba;transform:rotate(-30deg);box-shadow:inset 0 3px 10px #6664}
+#pad .abz div{position:absolute;width:52px;height:52px;border-radius:50%;font:bold 18px monospace;color:#fff8;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 0 #0006;transform:rotate(30deg)}
+#pad .bx{left:59px;top:6px;background:#3b62d6}#pad .ba{left:112px;top:59px;background:#d6303c}#pad .bb{left:59px;top:112px;background:#efb81f}#pad .by{left:6px;top:59px;background:#2f9e52}
+#pad .on,#pad .cross.on i{filter:brightness(1.35)}
+@media (pointer:coarse){#pad{display:block}#bar{display:none}}
+body.gp #pad{display:none!important}
+@media (pointer:coarse) and (orientation:landscape){
+ #wrap{gap:0}#pad{position:fixed;inset:0;width:auto;height:auto;margin:0;pointer-events:none}
+ #pad>*{pointer-events:auto}#pad .body,#pad .brand{display:none}
+ #pad .dpz{left:18px;top:auto;bottom:40px;background:#c4c1cfcc}#pad .abz{right:14px;top:auto;bottom:30px;background:#a9a5bacc}
+ #pad .mid{left:auto;right:30px;top:16px;transform:none}#pad .mid span{display:none}
+ #pad .shl{left:10px;top:10px;width:90px}#pad .shr{right:auto;left:110px;top:10px;width:90px}}
+#help{font-size:11px;opacity:.7;text-align:center}
+@media (pointer:coarse){#help{display:none}}
+</style></head><body>
+<div id="wrap">
+<div id="bar"><button id="bFs">⛶</button><button id="bLang">DA</button><button id="bSnd">♪</button></div>
+<canvas id="c" width="256" height="224"></canvas>
+<div id="pad"><div class="sh shl" data-k="lang">L · DA/EN</div><div class="sh shr" id="rFs">R · ⛶</div><div class="body"></div>
+<div class="brand">HYGGE HATTRICK</div>
+<div class="dpz" id="dpad"><div class="cross"><i class="h"></i><i class="v"></i><b></b></div></div>
+<div class="mid"><div data-k="se"><span>SELECT</span></div><div data-k="st"><span>START</span></div></div>
+<div class="abz"><div class="bx" data-k="st">X</div><div class="ba" data-k="a">A</div><div class="bb" data-k="b">B</div><div class="by" data-k="b">Y</div></div></div>
+<div id="help">Piletaster / WASD · Z = A · X = B (hold: løb) · Enter = Start · L = DA/EN · F = fuld skærm · M = lyd</div>
+</div>
+<script>/*JS*/</script>
+<script>
+(function(){const c=document.getElementById('c');function fit(){const co=matchMedia('(pointer:coarse)').matches&&!document.body.classList.contains('gp'),ls=innerWidth>innerHeight;const pv=co?(ls?16:Math.min(1,(innerWidth-8)/560)*220+30):60,ph=co&&ls?400:16;let s=Math.min((innerWidth-ph)/256,(innerHeight-pv)/224);s=s>=2?Math.floor(s*2)/2:Math.max(1,s);c.style.width=256*s+'px';c.style.height=224*s+'px';const pd=document.getElementById('pad');if(co&&!ls){const k=Math.min(1,(innerWidth-8)/560);pd.style.transform='scale('+k+')';pd.style.marginBottom=(-220*(1-k))+'px';}else{pd.style.transform='';pd.style.marginBottom='';}}addEventListener('resize',fit);fit();})();
+</script></body></html>
